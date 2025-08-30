@@ -9,13 +9,17 @@ class UserListScreen extends ConsumerWidget {
   Widget build(BuildContext context, ref) {
     final controller = ref.watch(userProviderController);
     return Scaffold(
-      body: controller.when(
-        data: (data) => ListView.builder(
-          itemBuilder: (context, index) =>
-              ListTile(title: Text(data[index].name)),
+      body: Center(
+        child: controller.when(
+          data: (data) => ListView.builder(
+            itemCount: data.length,
+            itemBuilder: (context, index) =>
+                ListTile(title: Text(data[index].name)),
+          ),
+          error: (error, stackTrace) =>
+              Text(error.toString(), style: TextStyle(color: Colors.black)),
+          loading: () => CircularProgressIndicator(),
         ),
-        error: (error, stackTrace) => Text(error.toString()),
-        loading: () => CircularProgressIndicator(),
       ),
     );
   }
